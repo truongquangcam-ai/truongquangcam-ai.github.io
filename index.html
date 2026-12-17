@@ -31,7 +31,7 @@
 <section id="cvpai"><span class="tag">COURSEWORK / 2026–2027</span>
 <h2>Computer Vision &amp; Perceptive AI</h2>
 <p class="note">Deadlines are at 23:59 Vietnam time. Gray labels mark materials I haven’t published yet.</p>
-<!-- Replace each span with an anchor when the corresponding work is published. -->
+
 <article><b>I1</b><div><h3>Image classification</h3><small>Due 7 January 2027</small></div><div class="links"><span>Results</span><span>PDF report</span><span>Code</span><span>Video</span></div></article>
 <article><b>I2</b><div><h3>Object detection and segmentation</h3><small>Due 28 January 2027</small></div><div class="links"><span>Results</span><span>PDF report</span><span>Code</span><span>Video</span></div></article>
 <article><b>I3</b><div><h3>Human action recognition</h3><small>Due 18 February 2027</small></div><div class="links"><span>Results</span><span>PDF report</span><span>Code</span><span>Video</span></div></article>
@@ -40,4 +40,22 @@
 </section>
 <section id="courses"><span class="tag">OTHER COURSES</span><h2>Introduction to Algorithms</h2><p>Sorting, dynamic programming, string matching and network flow.</p>
 <h2>Maths of Computing</h2><p>Linear algebra, probability and optimization. My capstone work compares gradient descent, momentum, Nesterov, Adam, BFGS and L-BFGS.</p></section></main>
-<footer><a href="https://github.com/truongquangcam-ai">GitHub repositories ↗</a></footer></body></html>
+<footer><a href="https://github.com/truongquangcam-ai">GitHub repositories ↗</a></footer><script>
+const suffixes = ['results.html','report.pdf','code.zip','video.mp4'];
+for (const row of document.querySelectorAll('#cvpai article')) {
+  const id = row.querySelector('b').textContent.toLowerCase();
+  row.querySelectorAll('.links span').forEach(async (label, i) => {
+    const path = './' + id + '-' + suffixes[i];
+    try {
+      const response = await fetch(path, {method:'HEAD', cache:'no-store'});
+      if (!response.ok) return;
+      const link = document.createElement('a');
+      link.href = path;
+      link.textContent = label.textContent;
+      link.setAttribute('aria-label', id.toUpperCase() + ' ' + label.textContent);
+      if (i === 2) link.download = '';
+      label.replaceWith(link);
+    } catch { /* Keep the label gray if the file cannot be verified. */ }
+  });
+}
+</script></body></html>
